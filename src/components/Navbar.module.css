@@ -146,18 +146,30 @@
 /* Mobile menu */
 .mobileMenu {
   display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
   flex-direction: column;
   gap: 4px;
   padding: 0 24px;
   max-height: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
   overflow: hidden;
-  transition: max-height 0.4s ease, padding 0.3s ease;
+  transition: all 0.4s ease;
   background: rgba(252, 243, 226, 0.98);
   backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(108, 45, 46, 0.12);
+  box-shadow: 0 10px 40px rgba(108, 45, 46, 0.08);
 }
 
 .mobileOpen {
   max-height: 500px;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
   padding: 16px 24px 24px;
 }
 
