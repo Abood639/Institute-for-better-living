@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar';
+import PageHero from '../components/PageHero';
+import Services from '../components/Services';
+import Footer from '../components/Footer';
+---
+
+<Layout title="Services | Institute for Better Living" description="Comprehensive psychiatric care and methodology.">
+  <main>
+    <Navbar client:load />
+    <PageHero 
+      client:load
+      eyebrow="Our Methodology"
+      titleLine1="Advanced care."
+      titleLine2="Proven results."
+      description="At the Institute for Better Living, we employ a holistic, evidence-based approach to psychiatry. We don't just treat symptoms; we identify root causes and work with you to develop a personalized, comprehensive wellness strategy."
+    />
+    <Services client:visible />
+    <Footer />
+  </main>
+</Layout>

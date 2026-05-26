@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar';
+import PageHero from '../components/PageHero';
+import Team from '../components/Team';
+import Footer from '../components/Footer';
+---
+
+<Layout title="Our Team | Institute for Better Living" description="Meet our world-class psychiatric specialists.">
+  <main>
+    <Navbar client:load />
+    <PageHero 
+      client:load
+      eyebrow="Our Experts"
+      titleLine1="World-class specialists."
+      titleLine2="Genuine compassion."
+      description="Our clinicians bring decades of combined experience from top medical institutions. But more importantly, they bring a deep commitment to treating you as a whole person, not just a diagnosis."
+    />
+    <Team client:visible />
+    <Footer />
+  </main>
+</Layout>

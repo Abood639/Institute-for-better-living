@@ -1,0 +1,203 @@
+.about {
+  padding: 0;
+  background: var(--cream);
+}
+
+/* Dark atmospheric band */
+.darkBand {
+  position: relative;
+  background:
+    radial-gradient(ellipse 60% 80% at 80% 50%, rgba(108, 45, 46, 0.3) 0%, transparent 60%),
+    linear-gradient(160deg, rgba(45, 16, 17, 1) 0%, rgba(74, 31, 32, 1) 40%, rgba(45, 16, 17, 1) 100%);
+  padding: 120px 0;
+  overflow: hidden;
+}
+
+.darkOrb1 {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(252, 180, 80, 0.1) 0%, transparent 70%);
+  top: -100px;
+  right: 0;
+  pointer-events: none;
+  animation: orb-pulse 7s ease-in-out infinite;
+}
+
+.darkOrb2 {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(108, 45, 46, 0.4) 0%, transparent 70%);
+  bottom: -50px;
+  left: 100px;
+  pointer-events: none;
+  animation: orb-pulse 5s ease-in-out infinite 1s;
+}
+
+.darkContent {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.darkLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.darkTitle {
+  color: var(--cream);
+  line-height: 1.08;
+}
+
+.em {
+  color: rgba(252, 200, 120, 0.95);
+  font-style: italic;
+}
+
+.darkActions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.phoneLink {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(252, 243, 226, 0.6);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.phoneLink:hover { color: var(--cream); }
+
+/* Neon box */
+.darkRight {
+  display: flex;
+  justify-content: center;
+}
+
+.neonBox {
+  position: relative;
+  border-radius: 24px;
+  padding: 2px;
+  background: linear-gradient(
+    135deg,
+    rgba(108, 45, 46, 0.9),
+    rgba(252, 180, 80, 0.5),
+    rgba(252, 243, 226, 0.2),
+    rgba(108, 45, 46, 0.9)
+  );
+  background-size: 300% 300%;
+  animation: neon-border-flow 4s ease infinite;
+  box-shadow:
+    0 0 20px rgba(108, 45, 46, 0.4),
+    0 0 60px rgba(108, 45, 46, 0.2),
+    0 0 100px rgba(108, 45, 46, 0.1);
+}
+
+.neonBoxInner {
+  background: rgba(30, 12, 13, 0.95);
+  border-radius: 22px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.neonBoxTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.neonBoxLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(252, 243, 226, 0.4);
+}
+
+.neonBoxValue {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--cream);
+  letter-spacing: -1px;
+}
+
+.neonDivider {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(108,45,46,0.5), rgba(252,180,80,0.3), rgba(108,45,46,0.5));
+}
+
+.neonBoxText {
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(252, 243, 226, 0.7);
+  font-style: italic;
+}
+
+.neonBoxAuthor {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(252, 180, 80, 0.7);
+  letter-spacing: 0.5px;
+}
+
+/* Pillars */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(108, 45, 46, 0.08);
+  margin-top: 0;
+}
+
+.pillar {
+  background: var(--cream);
+  padding: 48px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: background 0.25s;
+  cursor: default;
+}
+
+.pillar:hover {
+  background: rgba(255,255,255,0.7);
+}
+
+.pillarEmoji {
+  font-size: 32px;
+}
+
+.pillarTitle {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.3px;
+}
+
+.pillarDesc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 1024px) {
+  .darkContent { grid-template-columns: 1fr; gap: 48px; }
+  .pillars { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .pillars { grid-template-columns: 1fr; }
+  .neonBoxInner { padding: 28px; }
+  .neonBoxValue { font-size: 36px; }
+}

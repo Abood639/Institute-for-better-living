@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar';
+import PageHero from '../components/PageHero';
+import ContactContent from '../components/ContactContent';
+import Footer from '../components/Footer';
+---
+
+<Layout title="Contact Us | Institute for Better Living" description="Schedule your first consultation today.">
+  <main>
+    <Navbar client:load />
+    <PageHero 
+      client:load
+      eyebrow="Get in Touch"
+      titleLine1="Let's start your"
+      titleLine2="healing journey."
+      description="We're here to answer your questions and help you schedule your first consultation. Reach out by phone, email, or through our secure form below."
+    />
+    <ContactContent client:visible />
+    <Footer />
+  </main>
+</Layout>

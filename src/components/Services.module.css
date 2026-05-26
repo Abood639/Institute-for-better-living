@@ -1,0 +1,108 @@
+.services {
+  background: var(--burgundy-deep);
+  position: relative;
+}
+
+.services::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(252, 180, 80, 0.4), transparent);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.title {
+  color: var(--cream);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* Card */
+.card {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--white);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+}
+
+.cardHighlight {
+  background: var(--off-white);
+  /* The rotating-glow-border class applied in TSX will handle the border */
+}
+
+.cardIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(108, 45, 46, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--burgundy);
+  transition: background 0.2s;
+}
+
+.card:hover .cardIcon {
+  background: rgba(108, 45, 46, 0.15);
+}
+
+.cardTag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  padding: 4px 10px;
+  background: rgba(108, 45, 46, 0.08);
+  border-radius: 100px;
+  width: fit-content;
+}
+
+.cardTitle {
+  color: var(--ink);
+  font-size: 20px;
+}
+
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--burgundy);
+  text-decoration: none;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid rgba(108, 45, 46, 0.08);
+  transition: gap 0.2s;
+}
+
+.cardLink:hover { gap: 10px; }
+
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .card { padding: 24px; }
+}

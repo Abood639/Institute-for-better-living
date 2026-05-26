@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar';
+import Hero from '../components/Hero';
+import Testimonials from '../components/Testimonials';
+import Footer from '../components/Footer';
+---
+
+<Layout title="Institute for Better Living" description="Compassionate psychiatric care in Colts Neck, NJ.">
+  <main>
+    <Navbar client:load />
+    <Hero client:visible />
+    
+    <section class="section" style="background: var(--off-white); text-align: center;">
+      <div class="container">
+        <h2 class="display-lg">Comprehensive Care</h2>
+        <p class="body-lg" style="max-width: 600px; margin: 24px auto; color: var(--ink-muted);">
+          Explore our specialized treatments, meet our world-class medical team, and discover how we can help you on your journey to better living.
+        </p>
+        <div style="display: flex; gap: 16px; justify-content: center; margin-top: 32px; flex-wrap: wrap;">
+          <a href="/services" class="btn-secondary">View Services</a>
+          <a href="/team" class="btn-secondary">Meet the Team</a>
+          <a href="/insurance" class="btn-secondary">Insurance Info</a>
+        </div>
+      </div>
+    </section>
+
+    <Testimonials client:visible />
+    <Footer />
+  </main>
+</Layout>

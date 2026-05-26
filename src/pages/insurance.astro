@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar';
+import PageHero from '../components/PageHero';
+import InsuranceContent from '../components/InsuranceContent';
+import Footer from '../components/Footer';
+---
+
+<Layout title="Insurance | Institute for Better Living" description="Accessible care and transparent pricing.">
+  <main>
+    <Navbar client:load />
+    <PageHero 
+      client:load
+      eyebrow="Insurance & Billing"
+      titleLine1="Accessible care."
+      titleLine2="Transparent pricing."
+      description="We believe that financial concerns should never be a barrier to high-quality psychiatric care. We work with a variety of major insurance providers and offer clear, upfront pricing for out-of-network patients."
+    />
+    <InsuranceContent client:visible />
+    <Footer />
+  </main>
+</Layout>
