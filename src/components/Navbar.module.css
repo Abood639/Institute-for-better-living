@@ -187,6 +187,9 @@
   .hamburger {
     display: flex;
   }
+  .mobileMenu {
+    display: flex;
+  }
 }
 
 .activeLink { 
